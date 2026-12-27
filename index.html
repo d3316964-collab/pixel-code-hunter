@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIXEL CODE HUNTER</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090b14;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 25px 12px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 420px;
+  background: #141827;
+  border: 1px solid #343b55;
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 0 35px #5145ff22;
+}
+
+h1 {
+  text-align: center;
+  color: #a18aff;
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+.subtitle {
+  text-align: center;
+  color: #858da8;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.section {
+  background: #20263a;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 13px 0;
+}
+
+.label {
+  color: #9da8c7;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  border: 1px solid #414966;
+  background: #101525;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 65px;
+}
+
+button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 9px;
+  background: #7558ef;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #303951;
+}
+
+button:active {
+  opacity: .7;
+}
+
+.result {
+  color: #60e6a1;
+  font-size: 19px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+  min-height: 24px;
+}
+
+.status {
+  color: #60e6a1;
+  font-size: 12px;
+}
+
+.footer {
+  text-align: center;
+  color: #65708e;
+  font-size: 11px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="panel">
+
+<h1>PIXEL CODE HUNTER</h1>
+<div class="subtitle">STEAL A BRAINROT · CODE ASSISTANT</div>
+
+<div class="section">
+  <div class="label">СТАТУС</div>
+  <div class="status" id="status">● READY</div>
+</div>
+
+<div class="section">
+  <div class="label">ВСТАВЬ СООБЩЕНИЕ АДМИНИСТРАТОРА</div>
+  <textarea id="words"
+  placeholder="SECRET MONEY BRAINROT 123"></textarea>
+  <button onclick="makeCode()">СОБРАТЬ КОД</button>
+</div>
+
+<div class="section">
+  <div class="label">НАЙДЕННЫЙ КОД</div>
+  <div class="result" id="result">Ожидание...</div>
+  <button onclick="copyCode()">КОПИРОВАТЬ КОД</button>
+</div>
+
+<div class="section">
+  <div class="label">РУЧНОЙ ВВОД КОДА</div>
+  <input id="manual" placeholder="Введи код самостоятельно">
+  <button onclick="copyManual()">КОПИРОВАТЬ</button>
+</div>
+
+<div class="footer">
+  PIXEL CODE HUNTER · VERSION 1.0
+</div>
+
+</div>
+
+<script>
+let currentCode = "";
+
+function makeCode() {
+  const text = document.getElementById("words").value;
+
+  currentCode = text
+    .normalize("NFKC")
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .toLowerCase();
+
+  document.getElementById("result").textContent =
+    currentCode || "Код не найден";
+
+  document.getElementById("status").textContent =
+    currentCode ? "● CODE DETECTED" : "● WAITING";
+}
+
+async function copyCode() {
+  if (!currentCode) return;
+  await navigator.clipboard.writeText(currentCode);
+  document.getElementById("status").textContent =
+    "● COPIED";
+}
+
+async function copyManual() {
+  const code = document.getElementById("manual").value
+    .replace(/[^a-zA-Z0-9]/g, "")
+    .toLowerCase();
+
+  if (!code) return;
+
+  await navigator.clipboard.writeText(code);
+  document.getElementById("status").textContent =
+    "● COPIED";
+}
+</script>
+
+</body>
+</html>
